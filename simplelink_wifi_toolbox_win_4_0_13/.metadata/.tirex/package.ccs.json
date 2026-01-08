@@ -1,0 +1,56 @@
+[
+  {
+    "rootMacroName": "COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR",
+    "compilerIncludePath": [],
+    "compilerSymbols": [],
+    "linkerSearchPath": [],
+    "properties": {
+      "rtsc.repositories": [
+        "."
+      ]
+    },
+    "executableActions": [
+      {
+        "name": "Toolbox - Post Build Steps",
+        "trigger": "debug-session-start",
+        "order": 1,
+        "commands_linux": [
+          "${CCS_UTILS_DIR}/bin/gmake -s -f ${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR}/scripts/makefile all SDK_DIR=${COM_TI_SIMPLELINK_WIFI_SDK_INSTALL_DIR} SYSCONFIG_ARTIFACT=${SYSCONFIG_TOOL_OUTPUT_DIR} BUILD_DIR=${PROJECT_BUILD_DIR} BUILD_ARTIFACT=${BuildArtifactFilePath} TOOLBOX_DIR=${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR}"
+        ],
+        "commands_win32": [
+          "${CCS_UTILS_DIR}/bin/gmake.exe -s -f ${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR}/scripts/makefile all SDK_DIR=${COM_TI_SIMPLELINK_WIFI_SDK_INSTALL_DIR} SYSCONFIG_ARTIFACT=${SYSCONFIG_TOOL_OUTPUT_DIR} BUILD_DIR=${PROJECT_BUILD_DIR} BUILD_ARTIFACT=${BuildArtifactFilePath} TOOLBOX_DIR=${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR}"
+        ],
+        "commands_macosx": [
+          "${CCS_UTILS_DIR}/bin/gmake -s -f ${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR}/scripts/makefile all SDK_DIR=${COM_TI_SIMPLELINK_WIFI_SDK_INSTALL_DIR} SYSCONFIG_ARTIFACT=${SYSCONFIG_TOOL_OUTPUT_DIR} BUILD_DIR=${PROJECT_BUILD_DIR} BUILD_ARTIFACT=${BuildArtifactFilePath} TOOLBOX_DIR=${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR}"
+        ],
+        "commands": []
+      },
+      {
+        "name": "[Experimental] CC35X1E Flash Program",
+        "commands_linux": [
+          "${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR}/simplelink-wifi-toolbox programmer -i XDS110 -param1 ${XDS110_SN} programming --tool_settings ${PROJECT_BUILD_DIR}/toolbox/tool_settings.json --verbose"
+        ],
+        "commands_win32": [
+          "cmd /c cd ${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR} && simplelink-wifi-toolbox programmer -i XDS110 -param1 ${XDS110_SN} programming --tool_settings ${PROJECT_BUILD_DIR}/toolbox/tool_settings.json --verbose"
+        ],
+        "commands_macosx": [
+          "${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR}/simplelink-wifi-toolbox programmer -i XDS110 -param1 ${XDS110_SN} programming --tool_settings ${PROJECT_BUILD_DIR}/toolbox/tool_settings.json --verbose"
+        ],
+        "commands": []
+      },
+      {
+        "name": "[Experimental] CC35X1E Enable Debug",
+        "commands_linux": [
+          "${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR}/simplelink-wifi-toolbox programmer -i XDS110 -param1 ${XDS110_SN} debug --debug_action_req_path ${PROJECT_BUILD_DIR}/toolbox/debug_action_request.sign.bin --verbose"
+        ],
+        "commands_win32": [
+          "cmd /c cd ${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR} && simplelink-wifi-toolbox programmer -i XDS110 -param1 ${XDS110_SN} debug --debug_action_req_path ${PROJECT_BUILD_DIR}/toolbox/debug_action_request.sign.bin --verbose"
+        ],
+        "commands_macosx": [
+          "${COM_TI_SIMPLELINK_WIFI_TOOLBOX_INSTALL_DIR}/simplelink-wifi-toolbox programmer -i XDS110 -param1 ${XDS110_SN} debug --debug_action_req_path ${PROJECT_BUILD_DIR}/toolbox/debug_action_request.sign.bin --verbose"
+        ],
+        "commands": []
+      }
+    ]
+  }
+]

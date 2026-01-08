@@ -1,0 +1,115 @@
+%%{
+	/*v.0.1 */
+let tools_module = system.modules["/ti/vendorutils/Tools/Tools"] ;
+
+function getFixedPath(path){
+
+    if (path && path.length > 0){
+        return  path.replace(/\\/g, "/")
+    }
+
+    return ""
+}
+%%}
+% if (tools_module) {
+%   let tools = tools_module.$static
+{
+    "vendor_unsigned_images_paths": {
+        "actions_req_paths": {
+            "query": "`getFixedPath(tools.unsigned_action_query_request_file)`",
+            "programming": "`getFixedPath(tools.unsigned_action_program_request_file)`",
+            "debug": "`getFixedPath(tools.unsigned_action_debug_request_file)`"
+        },
+        "vendor_images_paths": {
+            "programming_instructions": "`getFixedPath(tools.uns_vendor_programming_instructions)`",
+            "primary_vendor_image": "`getFixedPath(tools.uns_primary_vendor_image_file)`",
+            "secondary_vendor_image": "`getFixedPath(tools.uns_secondary_vendor_image_file)`",
+            "primary_vendor_sbl": "",
+            "secondary_vendor_sbl": ""
+        }
+    },
+    "vendor_signed_container_and_action_req_generation": {
+        "signature_generation_info": {
+            "target_device_info": {
+                "udid": "`tools.udid`"
+            },
+            "sig_generation_methodology": {
+                "type": "`tools.sig_generation_met`"
+            },
+            "public_key_path": "`getFixedPath(tools.public_key_file)`",
+            "private_key_path": "`getFixedPath(tools.private_key_file)`",
+            "info": null,
+            "siginning_credential": null,
+            "remote_serve_connection_info": null
+        }
+    },
+    "programming_debug_and_ota_signed_components": {
+        "tbl_container_programming": "`getFixedPath(tools.fuse_and_flash_program_instr_request)`",
+        "primary_tbl":  "`getFixedPath(tools.primary_tbl_image_file)`",
+        "secondary_tbl": "`getFixedPath(tools.secondary_tbl_image_file)`",
+        "primary_ti_wsoc": "`getFixedPath(tools.primary_ti_wsoc_image_file)`",
+        "secondary_ti_wsoc": "`getFixedPath(tools.secondary_ti_wsoc_image_file)`",
+        "actions_req_paths": {
+            "query": "`getFixedPath(tools.signed_action_query_request_file)`",
+            "programming": "`getFixedPath(tools.signed_action_program_request_file)`",
+            "debug": "`getFixedPath(tools.signed_action_debug_request_file)`"
+        },
+        "boot_sector": "`getFixedPath(tools.boot_sector_image_file)`",
+        "programming_instructions": "`getFixedPath(tools.signed_vendor_programming_instructions)`",
+        "primary_vendor_image": "`getFixedPath(tools.signed_primary_vendor_image_file)`",
+        "secondary_vendor_image": "`getFixedPath(tools.signed_secondary_vendor_image_file)`",
+        "primary_vendor_sbl": "`getFixedPath(tools.primary_vendor_sbl_image_file)`",
+        "secondary_vendor_sbl": "`getFixedPath(tools.secondary_vendor_sbl_image_file)`"
+    }
+}
+%}else {
+{
+    "vendor_unsigned_images_paths": {
+        "actions_req_paths": {
+            "query": "",
+            "programming": "",
+            "debug": ""
+        },
+        "vendor_images_paths": {
+            "programming_instructions": "",
+            "primary_vendor_image": "",
+            "secondary_vendor_image": "",
+            "primary_vendor_sbl": "",
+            "secondary_vendor_sbl": "",
+        }
+    },
+    "vendor_signed_container_and_action_req_generation": {
+        "signature_generation_info": {
+            "target_device_info": {
+                "udid": ""
+            },
+            "sig_generation_methodology": {
+                "type": "local"
+            },
+            "public_key_path": "",
+            "private_key_path": "",
+            "info": null,
+            "siginning_credential": null,
+            "remote_serve_connection_info": null
+        }
+    },
+    "programming_debug_and_ota_signed_components": {
+        "tbl_container_programming": "",
+        "primary_tbl": "",
+        "secondary_tbl": "",
+        "primary_ti_wsoc": "",
+        "secondary_ti_wsoc": "",
+        "actions_req_paths": {
+            "query": "",
+            "programming": "",
+            "debug": ""
+        },
+        "boot_sector": "",
+        "programming_instructions": "",
+        "primary_vendor_image": "",
+        "secondary_vendor_image": "",
+        "primary_vendor_sbl": "",
+        "secondary_vendor_sbl": ""
+    }
+}
+%}

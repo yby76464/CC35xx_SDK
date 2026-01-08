@@ -1,0 +1,12 @@
+[
+    {
+        "id": "com.ti.SIMPLELINK_WIFI_TOOLBOX",
+        "name": "SimpleLink WiFi Toolbox",
+        "version": "4.0.13",
+        "type": "software",
+        "image": "",
+        "description": "Welcome SimpleLink WiFi Toolbox",
+        "allowPartialDownload": "false",
+        "metadataVersion": "2.1.0"
+    }
+]

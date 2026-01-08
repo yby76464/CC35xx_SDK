@@ -1,0 +1,24 @@
+{
+    "name": "TOOLBOX",
+    "displayName": "TOOLBOX",
+    "version": "4.0.13",
+    "documentationPath": "../docs",
+    "includePaths": [
+        "../source",
+        "../cc35xx_sysconfig_addons/source"
+    ],
+    "components": [
+        "/ti/memoryconfig/memory.configurator.component.js",
+        "/ti/vendorutils/vendorutils.component.js",
+        "/ti/rfstacks/rf.component.js"
+    ],
+    "devices": [
+        ".*"
+    ],
+    "rtos": [
+        "freertos",
+        "none",
+        "nortos"
+    ],
+    "minToolVersion": "1.20.0"
+}

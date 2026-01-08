@@ -1,0 +1,391 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Device Activation &amp; Fuses &mdash; Wi-Fi Toolbox User&#39;s Guide 4.0.xx  documentation</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/css/pygments.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <script language="JavaScript">
+        var tiPageName;
+        tiPageName = "sug WiFi-toolbox activation";
+
+        if (location.protocol == "file:"){
+            var ci_analytics_poc_load = true;
+        }
+    </script>
+
+    <script src="http://www.ti.com/assets/js/headerfooter/analytics.js" type="text/javascript" charset="utf-8"></script>
+
+
+</head>
+
+<body class="wy-body-for-nav">
+   <!---- extra body elements for TI beyond RTD Sphinx Theme --->
+<div class="DocSite-globalNav tiNav">
+    <ul>
+    </ul>
+</div>
+
+<a class="DocSite-nav" href="https://www.ti.com" style="padding-bottom: 85px;">
+  <img class="DocSiteNav-logo"
+    src="../_static/img/ti_logo.png"
+    alt="TI Logo">
+  <div class="DocSiteNav-title"></div>
+</a> 
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="cc33xx-index.html" class="icon icon-home" alt="Documentation Home"> Wi-Fi Toolbox User's Guide
+          
+
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                4.0.xx 
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="simplelink_wifi_toolbox_startup_guide.html">SimpleLink Wi-Fi Toolbox Startup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programmer_user_guide.html">Programmer User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="radio_tool_user_guide.html">Radio Tool User’s Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="command_line_interface_basics.html">Radio Tool Command Line Interface User’s Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ini_composer_user_guide.html">INI Composer User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="logger_user_guide.html">Logger User Guide</a></li>
+</ul>
+
+            
+          
+          <!-- extra nav elements for TI beyond RTD Sphinx Theme --->
+<div id="sideBanner">
+    <br/>
+    <br/><br/><br/>
+</div>
+        </div>
+        
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="cc33xx-index.html">Wi-Fi Toolbox User's Guide</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="cc33xx-index.html" class="icon icon-home"></a> &raquo;</li>
+        
+      <li>Device Activation &amp; Fuses</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="device-activation-fuses">
+<span id="sec-activation"></span><h1>Device Activation &amp; Fuses<a class="headerlink" href="#device-activation-fuses" title="Permalink to this headline">¶</a></h1>
+<div class="section" id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline">¶</a></h2>
+<p>The CC35xx utilizes the Wi-Fi toolbox to assist in signing images and flashing them into the device, allowing for maximum security and prevention of malicious people from programming the device.
+To achieve this, customers must “activate” the device, or install a root of trust (and configuring other settings), which will be used to validate any images that are to be programmed to the device.</p>
+<p>The customer also needs to be aware of certain settings that can only be configured during the activation stage of the device. These include Wi-Fi 6 usage, MAC address updates etc. These attributes
+<strong>cannot</strong> be changed after the activation stage is complete.</p>
+</div>
+<div class="section" id="activation-signatures">
+<h2>Activation &amp; Signatures<a class="headerlink" href="#activation-signatures" title="Permalink to this headline">¶</a></h2>
+<p>The elephant in the room with regards to security is the signature setup. When opening the Wi-Fi toolbox GUI to connect to an unactivated device, you are currently in the activation stage and
+you are presented with three different options, each of which are binding and can never be changed:</p>
+<ul class="simple">
+<li>Signing the device with a vendor key</li>
+<li>Signing the device with the SDK example key</li>
+<li>Auhentication bypass</li>
+</ul>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">If you choose not to use the Wi-Fi toolbox GUI and opt for the command line instead, you may scroll to the bottom to follow the same steps discussed here.</p>
+</div>
+<p>The first two options require images to be signed in order to be flashed through the device, while the third option does not. The difference between the first two options is that the vendor key
+can be customized such that each vendor has their own key and only they themselves can program the device, whereas the second option allows anyone to really program the device (since pretty much
+everyone has access to the SDK example key), but it can be helpful for development purposes.</p>
+<div class="figure align-center">
+<img alt="../_images/activation-options.png" src="../_images/activation-options.png" />
+</div>
+<p>If you decide to choose the first option, you will receive an “Action Required” warning if you have not updated the Python script (more on this later), whereas the other two options are intuitive and do not require
+extra steps. This is what you may see when choosing the “Vendor Key” option.</p>
+<div class="figure align-center">
+<img alt="../_images/update-vendor-sign.png" src="../_images/update-vendor-sign.png" />
+</div>
+<p>The python script (found at <cite>toolbox-dir/flash-images-builder/signing_module/sign.py</cite>) for the vendor key setup is something like this as this (there may be slight changes to the script in the future):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pathlib</span>
+<span class="kn">import</span> <span class="nn">requests</span>
+
+<span class="kn">from</span> <span class="nn">cryptography.hazmat.primitives.serialization</span> <span class="kn">import</span> <span class="p">(</span>
+    <span class="n">load_pem_public_key</span><span class="p">,</span>
+    <span class="n">Encoding</span><span class="p">,</span>
+    <span class="n">PublicFormat</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span> <span class="nn">OpenSSL.crypto</span> <span class="kn">import</span> <span class="n">FILETYPE_PEM</span>
+<span class="kn">from</span> <span class="nn">OpenSSL.crypto</span> <span class="kn">import</span> <span class="n">sign</span><span class="p">,</span> <span class="n">load_privatekey</span>
+
+<span class="n">PUBLIC_KEY</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">PRIVATE_KEY</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<span class="k">def</span> <span class="nf">buffer_sign</span><span class="p">(</span><span class="n">buffer_for_sign</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">PRIVATE_KEY</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">PRIVATE_KEY</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">priv_key_data</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+
+        <span class="n">pkey</span> <span class="o">=</span> <span class="n">load_privatekey</span><span class="p">(</span><span class="n">FILETYPE_PEM</span><span class="p">,</span> <span class="n">priv_key_data</span><span class="p">)</span>
+        <span class="n">signature</span> <span class="o">=</span> <span class="n">sign</span><span class="p">(</span><span class="n">pkey</span><span class="p">,</span> <span class="n">buffer_for_sign</span><span class="p">,</span> <span class="s2">&quot;sha256&quot;</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">signature</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">b</span><span class="s2">&quot;&quot;</span>
+
+
+<span class="k">def</span> <span class="nf">get_public_key</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">PUBLIC_KEY</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">PUBLIC_KEY</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">pem_file</span><span class="p">:</span>
+            <span class="n">pem_key</span> <span class="o">=</span> <span class="n">pem_file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+
+        <span class="n">pub_key</span> <span class="o">=</span> <span class="n">load_pem_public_key</span><span class="p">(</span><span class="n">pem_key</span><span class="p">)</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">pub_key</span><span class="o">.</span><span class="n">public_bytes</span><span class="p">(</span>
+            <span class="n">encoding</span><span class="o">=</span><span class="n">Encoding</span><span class="o">.</span><span class="n">DER</span><span class="p">,</span>
+            <span class="nb">format</span><span class="o">=</span><span class="n">PublicFormat</span><span class="o">.</span><span class="n">SubjectPublicKeyInfo</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">key</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">b</span><span class="s2">&quot;&quot;</span>
+</pre></div>
+</div>
+<p>This script is used by the Wi-Fi toolbox each time it programs the CC35xx device.</p>
+<p>You will see a PUBLIC_KEY and PRIVATE_KEY field and there are two options to set that up.</p>
+<ol class="arabic simple">
+<li>Provide the public and private keys to the script</li>
+<li>Update the signing buffer and public key retrieval functions such that they can access these keys (or a signed application image altogether) from somewhere else (ie. server via API call, etc). How you choose to implement this is up to you.</li>
+</ol>
+<p>Once you update the Python script (or have chosen auth bypass or SDK example key), you will be led to this page which will be discussed more in the Fuses section of this page.</p>
+<div class="figure align-center">
+<img alt="../_images/fuses.png" src="../_images/fuses.png" />
+</div>
+</div>
+<div class="section" id="fuses">
+<h2>Fuses<a class="headerlink" href="#fuses" title="Permalink to this headline">¶</a></h2>
+<p>As you saw earlier, there are certain settings referred to as fuses because these configurations cannot be changed after activation. These are:</p>
+<ul class="simple">
+<li>Authentication Enable</li>
+<li>Flash Reset Type</li>
+<li>Restrict INI</li>
+<li>App OTP</li>
+<li>Country Code</li>
+<li>MAC Address Override</li>
+<li>Wi-Fi 6 Configuration</li>
+</ul>
+<p>The first two (auth enable &amp; flash reset type) will have default values that are mandatorily set. The other 5 are all optional, and here are their use cases:</p>
+<ul class="simple">
+<li>Restrict INI: Gives users the opportunity to require authorization (key) to update RF and regulatory settings.</li>
+<li>App OTP: Reserve section for storing vendor defined data in the OTP.</li>
+<li>Country Code: Restricts the device to only accept a conf file with the corresponding country code.</li>
+<li>MAC Address Override: Gives users the opportunity to program the device with their own MAC address.</li>
+<li>Wi-Fi 6 Configuration: Gives users a one-time decision to either enable or disable Wi-Fi 6.</li>
+</ul>
+</div>
+<div class="section" id="future-programming">
+<h2>Future Programming<a class="headerlink" href="#future-programming" title="Permalink to this headline">¶</a></h2>
+<p>When programming the device in the future after activation, you may see and fill out a menu like this:</p>
+<div class="figure align-center">
+<img alt="../_images/connect-to-device.png" src="../_images/connect-to-device.png" />
+</div>
+<p>Please note the “Activate By” field. It must match what you set for the device during activation.</p>
+<p>If using CCS, you must apply this change in SYSCFG as shown below:</p>
+<div class="figure align-center">
+<img alt="../_images/ccs-set-activation-type.png" src="../_images/ccs-set-activation-type.png" />
+</div>
+<p>If you haven’t updated the signing module when needed, you will see this:</p>
+<div class="figure align-center">
+<img alt="../_images/ccs-warning.png" src="../_images/ccs-warning.png" />
+</div>
+</div>
+<div class="section" id="wi-fi-toolbox-cli">
+<h2>Wi-Fi Toolbox CLI<a class="headerlink" href="#wi-fi-toolbox-cli" title="Permalink to this headline">¶</a></h2>
+<p>These are some options when running the script, but please note that the activation_type default setting is “sdk_example_key” and the signing_module will only be used for activation type
+“vendor_key” and has a default path “flash-images-builder/signing_module/sign.py”, so you have to specify it if the script is a different name or somewhere else</p>
+<div class="figure align-center">
+<img alt="../_images/cli-activation.png" src="../_images/cli-activation.png" />
+</div>
+<p>For factory programming, based on “–activation_type” programmer will use the correct signing process, For “VENDOR_KEY’ user will be able provide specific path to signing module otherwise
+it will use signing_module from flash-images-builder/signing_module. Do not forget to specify the correct activation type.</p>
+<div class="figure align-center">
+<img alt="../_images/cli-factory-programming.png" src="../_images/cli-factory-programming.png" />
+</div>
+<p>For flash erase, based on “–activation_type” programmer will use the correct signing process, For “VENDOR_KEY’ user will be able provide specific path to signing module otherwise it will
+use signing_module from flash-images-builder/signing_module. This setting is used for redefining the flash size</p>
+<div class="figure align-center">
+<img alt="../_images/cli-flash-erase.png" src="../_images/cli-flash-erase.png" />
+</div>
+<p>For flash image builder, private_key and public_key are optional. Activation_type will be added and for “VENDOR_KEY’ user will be able provide specific path to signing module otherwise it
+will use signing_module from flash-images-builder/signing_module</p>
+<div class="figure align-center">
+<img alt="../_images/cli-image-build.png" src="../_images/cli-image-build.png" />
+</div>
+<p>If you haven’t updated the signing module when needed, you will see this:</p>
+<div class="figure align-center">
+<img alt="../_images/cli-warning.png" src="../_images/cli-warning.png" />
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        <a href="https://www.ti.com/corp/docs/legal/copyright.shtml">2025, Texas Instruments</a>, Texas Instruments Incorporated. All rights reserved. <br>
+        <a href="https://www.ti.com/corp/docs/legal/trademark/trademrk.htm">Trademarks</a> | <a href="https://www.ti.com/corp/docs/legal/privacy.shtml">Privacy policy</a> | <a href="https://www.ti.com/corp/docs/legal/termsofuse.shtml">Terms of use</a> | <a href="https://www.ti.com/lsds/ti/legal/termsofsale.page">Terms of sale</a>
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+  
+    
+  
+ <script type="text/javascript">
+    $(document).ready(function() {
+        $(".toggle > *").hide();
+        $(".toggle .header").show();
+        $(".toggle .header").click(function() {
+            $(this).parent().children().not(".header").toggle(400);
+            $(this).parent().children(".header").toggleClass("open");
+        })
+    });
+</script>
+
+
+</body>
+</html>

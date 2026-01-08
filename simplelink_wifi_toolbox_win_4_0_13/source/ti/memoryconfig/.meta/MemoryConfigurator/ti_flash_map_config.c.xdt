@@ -1,0 +1,101 @@
+%%{
+	/*v.0.1 */
+
+let mc_module = system.modules["/ti/memoryconfig/MemoryConfigurator/Mem_cfg"] ;
+let inst = mc_module ? mc_module.$static : false ; 
+
+let boot_sector_phy_start_address = 0x00000000; /*base phy address*/
+let boot_sector_log_start_address = 0xA0000000; /*base logic address*/
+
+/*calc addresses*/
+let bl2_primary_phy_start_address = boot_sector_phy_start_address + inst.boot_sector_size_bytes;
+let bl2_primary_log_start_address = boot_sector_log_start_address + inst.boot_sector_size_bytes;
+
+let bl2_secondary_phy_start_address = bl2_primary_phy_start_address + inst.bl2_primary_gpe_size_bytes;
+let bl2_secondary_log_start_address = bl2_primary_log_start_address + inst.bl2_primary_gpe_size_bytes;
+
+let wsoc_slot1_phy_start_address = bl2_secondary_phy_start_address + inst.bl2_secondary_gpe_size_bytes;
+let wsoc_slot1_log_start_address = bl2_secondary_log_start_address + inst.bl2_secondary_gpe_size_bytes;
+
+let wsoc_slot2_phy_start_address = wsoc_slot1_phy_start_address + inst.wsoc_primary_gpe_size_bytes;
+let wsoc_slot2_log_start_address = wsoc_slot1_log_start_address + inst.wsoc_primary_gpe_size_bytes;
+
+/* ps_manifest_slot is for GPE MAnifest +  PS ROOT Dir + Blank */
+let ps_manifest_slot = inst.ps_nvs_size_bytes + inst.ps_vendor_specific_size_bytes + inst.ps_key_storage_size_bytes > 0 ? inst.flash_sector_size : 0;
+let ps_vendor_specific_phy_start_address = wsoc_slot2_phy_start_address + inst.wsoc_secondary_gpe_size_bytes + ps_manifest_slot; 
+let ps_vendor_specific_log_start_address = wsoc_slot2_log_start_address + inst.wsoc_secondary_gpe_size_bytes + ps_manifest_slot;
+
+let ps_nvocmp_slot_phy_start_address = ps_vendor_specific_phy_start_address + inst.ps_vendor_specific_size_bytes;
+let ps_nvocmp_slot_log_start_address = ps_vendor_specific_log_start_address + inst.ps_vendor_specific_size_bytes;
+
+let ps_key_storage_phy_start_address = ps_nvocmp_slot_phy_start_address + inst.ps_nvs_size_bytes;
+let ps_key_storage_log_start_address = ps_nvocmp_slot_log_start_address + inst.ps_nvs_size_bytes;
+
+let vendor_img_slot1_phy_start_address = ps_key_storage_phy_start_address + inst.ps_key_storage_size_bytes;
+let vendor_img_slot1_log_start_address = 0x14000000; /*vendor primary logic address*/
+
+let vendor_img_slot2_phy_start_address = vendor_img_slot1_phy_start_address + inst.vendor_img_slot1_size_bytes;
+let vendor_img_slot2_log_start_address = 0xA4000000; /*vendor secondary logic address*/
+
+function dec2hex(num){
+    return '0x' + num.toString(16).toUpperCase().padStart(8, '0');
+}
+
+%%}
+% if (inst) { 
+#include <stdint.h>
+
+%/*Flash Layout --> BL2 Primary GPE*/
+/* BL2 Slot 1 memory configuration */
+uint32_t bl2_physical_slot_1_address = `dec2hex(bl2_primary_phy_start_address)`;
+uint32_t bl2_logical_slot_1_address = `dec2hex(bl2_primary_log_start_address)`;
+uint32_t bl2_slot_1_region_size = `dec2hex(inst.bl2_primary_gpe_size_bytes)`;
+
+%/*Flash Layout --> BL2 Secondary GPE*/
+/* BL2 Slot 2 memory configuration */
+uint32_t bl2_physical_slot_2_address = `dec2hex(bl2_secondary_phy_start_address)`;
+uint32_t bl2_logical_slot_2_address = `dec2hex(bl2_secondary_log_start_address)`;
+uint32_t bl2_slot_2_region_size = `dec2hex(inst.bl2_secondary_gpe_size_bytes)`;
+
+%/*Flash Layout --> WSOC code Primary GPE*/
+/* WiFi Connectivity Slot 1 memory configuration */
+uint32_t wifi_connectivity_physical_slot_1_address = `dec2hex(wsoc_slot1_phy_start_address)`;
+uint32_t wifi_connectivity_logical_slot_1_address = `dec2hex(wsoc_slot1_log_start_address)`;
+uint32_t wifi_connectivity_slot_1_region_size = `dec2hex(inst.wsoc_primary_gpe_size_bytes)`;
+
+%/*Flash Layout --> WSOC code Secondary GPE*/
+/* WiFi Connectivity Slot 2 memory configuration */
+uint32_t wifi_connectivity_physical_slot_2_address = `dec2hex(wsoc_slot2_phy_start_address)`;
+uint32_t wifi_connectivity_logical_slot_2_address = `dec2hex(wsoc_slot2_log_start_address)`;
+uint32_t wifi_connectivity_slot_2_region_size = `dec2hex(inst.wsoc_secondary_gpe_size_bytes)`;
+
+%/*Protected Storage--> Vendor Specific*/
+/* Vendor Specific memory configuration */
+uint32_t vendor_specific_physical_slot_address = `dec2hex(ps_vendor_specific_phy_start_address)`;
+uint32_t vendor_specific_logical_slot_address = `dec2hex(ps_vendor_specific_log_start_address)`;
+uint32_t vendor_specific_region_size = `dec2hex(inst.ps_vendor_specific_size_bytes)`;
+
+%/*Protected Storage--> PS SLOT*/
+/* NVOCMP memory configuration */
+uint32_t nvocmp_physical_slot_address = `dec2hex(ps_nvocmp_slot_phy_start_address)`;
+uint32_t nvocmp_logical_slot_address = `dec2hex(ps_nvocmp_slot_log_start_address)`;
+uint32_t nvocmp_region_size = `dec2hex(inst.ps_nvs_size_bytes)`;
+
+%/*Protected Storage--> Key Storage*/
+/* Key Storage memory configuration */
+uint32_t key_storage_physical_slot_address = `dec2hex(ps_key_storage_phy_start_address)`;
+uint32_t key_storage_logical_slot_address = `dec2hex(ps_key_storage_log_start_address)`;
+uint32_t key_storage_region_size = `dec2hex(inst.ps_key_storage_size_bytes)`;
+
+%/*Flash Layout --> Vendor code Primary GPE*/
+/* Vendor Image Slot 1 memory configuration */
+uint32_t vendor_image_physical_slot_1_address = `dec2hex(vendor_img_slot1_phy_start_address)`;
+uint32_t vendor_image_logical_slot_1_address = `dec2hex(vendor_img_slot1_log_start_address)`;
+uint32_t vendor_image_slot_1_region_size = `dec2hex(inst.vendor_img_slot1_size_bytes)`;
+
+%/*Flash Layout --> Vendor code Secondary GPE*/
+/* Vendor Image Slot 2 memory configuration */
+uint32_t vendor_image_physical_slot_2_address = `dec2hex(vendor_img_slot2_phy_start_address)`;
+uint32_t vendor_image_logical_slot_2_address = `dec2hex(vendor_img_slot2_log_start_address)`;
+uint32_t vendor_image_slot_2_region_size = `dec2hex(inst.vendor_img_slot2_size_bytes)`;
+%}

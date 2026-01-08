@@ -1,0 +1,8 @@
+XDS110 Update instruction 
+
+Follow the steps below:
+1. Open CMD / Terminal at the current location 
+2. Verify XDS110 device is connected with the command: xdsdfu -e
+3. Enter XDS110 into programming mode with the command: xdsdfu -m
+4. Program XDS110 with required firmware with the command: xdsdfu -f firmware.bin -r 
+5. Verify XDS110 device programmed with new firmware with command: xdsdfu -e

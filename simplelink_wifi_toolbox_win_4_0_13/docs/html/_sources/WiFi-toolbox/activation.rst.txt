@@ -1,0 +1,168 @@
+.. _sec-activation:
+
+Device Activation & Fuses
+*****************************
+
+Introduction
+-------------
+
+The CC35xx utilizes the Wi-Fi toolbox to assist in signing images and flashing them into the device, allowing for maximum security and prevention of malicious people from programming the device. 
+To achieve this, customers must "activate" the device, or install a root of trust (and configuring other settings), which will be used to validate any images that are to be programmed to the device.
+
+The customer also needs to be aware of certain settings that can only be configured during the activation stage of the device. These include Wi-Fi 6 usage, MAC address updates etc. These attributes
+**cannot** be changed after the activation stage is complete.
+
+Activation & Signatures 
+------------------------
+
+The elephant in the room with regards to security is the signature setup. When opening the Wi-Fi toolbox GUI to connect to an unactivated device, you are currently in the activation stage and
+you are presented with three different options, each of which are binding and can never be changed:
+
+* Signing the device with a vendor key
+* Signing the device with the SDK example key
+* Auhentication bypass 
+
+.. note::
+    If you choose not to use the Wi-Fi toolbox GUI and opt for the command line instead, you may scroll to the bottom to follow the same steps discussed here.
+
+The first two options require images to be signed in order to be flashed through the device, while the third option does not. The difference between the first two options is that the vendor key
+can be customized such that each vendor has their own key and only they themselves can program the device, whereas the second option allows anyone to really program the device (since pretty much
+everyone has access to the SDK example key), but it can be helpful for development purposes.
+
+.. figure:: resources/activation-options.png
+    :align: center
+
+If you decide to choose the first option, you will receive an "Action Required" warning if you have not updated the Python script (more on this later), whereas the other two options are intuitive and do not require
+extra steps. This is what you may see when choosing the "Vendor Key" option.
+
+.. figure:: resources/update-vendor-sign.png
+    :align: center
+
+The python script (found at `toolbox-dir/flash-images-builder/signing_module/sign.py`) for the vendor key setup is something like this as this (there may be slight changes to the script in the future):
+
+.. code-block:: python
+
+    import pathlib
+    import requests
+    
+    from cryptography.hazmat.primitives.serialization import (
+        load_pem_public_key,
+        Encoding,
+        PublicFormat,
+    )
+    from OpenSSL.crypto import FILETYPE_PEM
+    from OpenSSL.crypto import sign, load_privatekey
+    
+    PUBLIC_KEY = None
+    PRIVATE_KEY = None
+    
+    
+    def buffer_sign(buffer_for_sign: bytes) -> bytes:
+        if PRIVATE_KEY is not None:
+            with open(PRIVATE_KEY, "rb") as f:
+                priv_key_data = f.read()
+    
+            pkey = load_privatekey(FILETYPE_PEM, priv_key_data)
+            signature = sign(pkey, buffer_for_sign, "sha256")
+    
+            return signature
+        else:
+            return b""
+    
+    
+    def get_public_key() -> bytes:
+        if PUBLIC_KEY is not None:
+            with open(PUBLIC_KEY, "rb") as pem_file:
+                pem_key = pem_file.read()
+    
+            pub_key = load_pem_public_key(pem_key)
+            key = pub_key.public_bytes(
+                encoding=Encoding.DER,
+                format=PublicFormat.SubjectPublicKeyInfo,
+            )
+    
+            return key
+        else:
+            return b""
+
+This script is used by the Wi-Fi toolbox each time it programs the CC35xx device.
+
+You will see a PUBLIC_KEY and PRIVATE_KEY field and there are two options to set that up. 
+
+1. Provide the public and private keys to the script 
+2. Update the signing buffer and public key retrieval functions such that they can access these keys (or a signed application image altogether) from somewhere else (ie. server via API call, etc). How you choose to implement this is up to you.
+
+Once you update the Python script (or have chosen auth bypass or SDK example key), you will be led to this page which will be discussed more in the Fuses section of this page.
+
+.. figure:: resources/fuses.png
+    :align: center
+
+Fuses 
+--------
+As you saw earlier, there are certain settings referred to as fuses because these configurations cannot be changed after activation. These are:
+
+* Authentication Enable 
+* Flash Reset Type 
+* Restrict INI 
+* App OTP 
+* Country Code 
+* MAC Address Override 
+* Wi-Fi 6 Configuration 
+The first two (auth enable & flash reset type) will have default values that are mandatorily set. The other 5 are all optional, and here are their use cases: 
+
+* Restrict INI: Gives users the opportunity to require authorization (key) to update RF and regulatory settings.
+* App OTP: Reserve section for storing vendor defined data in the OTP.
+* Country Code: Restricts the device to only accept a conf file with the corresponding country code.
+* MAC Address Override: Gives users the opportunity to program the device with their own MAC address. 
+* Wi-Fi 6 Configuration: Gives users a one-time decision to either enable or disable Wi-Fi 6.
+
+Future Programming 
+---------------------
+When programming the device in the future after activation, you may see and fill out a menu like this:
+
+.. figure:: resources/connect-to-device.png
+    :align: center
+
+Please note the "Activate By" field. It must match what you set for the device during activation.
+
+If using CCS, you must apply this change in SYSCFG as shown below:
+
+.. figure:: resources/ccs-set-activation-type.png
+    :align: center
+
+If you haven't updated the signing module when needed, you will see this:
+
+.. figure:: resources/ccs-warning.png
+    :align: center
+
+Wi-Fi Toolbox CLI 
+--------------------
+These are some options when running the script, but please note that the activation_type default setting is "sdk_example_key" and the signing_module will only be used for activation type 
+"vendor_key" and has a default path "flash-images-builder/signing_module/sign.py", so you have to specify it if the script is a different name or somewhere else
+
+.. figure:: resources/cli-activation.png
+    :align: center
+
+For factory programming, based on "–activation_type" programmer will use the correct signing process, For "VENDOR_KEY' user will be able provide specific path to signing module otherwise 
+it will use signing_module from flash-images-builder/signing_module. Do not forget to specify the correct activation type.
+
+.. figure:: resources/cli-factory-programming.png
+    :align: center
+
+For flash erase, based on "–activation_type" programmer will use the correct signing process, For "VENDOR_KEY' user will be able provide specific path to signing module otherwise it will 
+use signing_module from flash-images-builder/signing_module. This setting is used for redefining the flash size
+
+.. figure:: resources/cli-flash-erase.png
+    :align: center
+
+For flash image builder, private_key and public_key are optional. Activation_type will be added and for "VENDOR_KEY' user will be able provide specific path to signing module otherwise it 
+will use signing_module from flash-images-builder/signing_module
+
+.. figure:: resources/cli-image-build.png
+    :align: center
+
+If you haven't updated the signing module when needed, you will see this:
+
+.. figure:: resources/cli-warning.png
+    :align: center
+

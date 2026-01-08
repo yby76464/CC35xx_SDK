@@ -1,0 +1,36 @@
+%%{
+	/*v.0.1 */
+
+let mc_module = system.modules["/ti/memoryconfig/MemoryConfigurator/Mem_cfg"] ;
+let inst = mc_module ? mc_module.$static : false;
+
+%%}
+% if (inst) { 
+{
+    "flash_type": {
+        "flash_device_type": "`inst.flash_device_type`",
+        "flash_device_size": `inst.flash_device_size`,
+        "flash_page_size": `inst.flash_page_size`,
+        "flash_sector_size": `inst.flash_sector_size`
+    },
+    "inputs": {
+        "boot_sector_size": `inst.boot_sector_size_kb`,
+        "ti_btl2_slot1_size": `inst.ti_btl2_slot1_size_kb`,
+        "vendor_app_slot1_size": `inst.vendor_app_slot1_size`,
+        "nvs_data_max_size": `inst.nvs_data_max_size_kb`,
+        "key_storage_data_max_size": `inst.key_storage_data_max_size_kb`,
+        "vendor_specific_max_size": `inst.vendor_specific_max_size_kb`,
+        "wsoc_code_slot1_size": `inst.wsoc_code_slot1_size_kb`,
+        "wsoc_bl2_cont_max_size": `inst.wsoc_bl2_cont_max_size`,
+        "psram_data": `inst.psram_data`
+    },
+    "internal": {
+        "ota": `inst.ota`,
+        "primary_region": `inst.primary_region`,
+        "memory_mode": `inst.memory_mode`,
+        "dtcm": `inst.dtcm`,
+        "itcm": `inst.itcm`
+    },
+    "psram_type":  "`inst.psram_type`"
+}
+%}

@@ -1,0 +1,31 @@
+%%{
+/*v.0.1 */
+
+let action_module = system.modules["/ti/vendorutils/Action/ActionReq"] ;
+let action_req = action_module ? action_module.$static : false;
+
+let default_version_vendor = "0.0.0.1"
+let default_version_wsoc = ""
+
+%%}
+activation_type=`action_req.activation_type`
+
+primary_vendor_image_version=`action_req ? action_req.primary_vendor_image_version : default_version_vendor`
+secondary_vendor_image_version=`action_req ? action_req.secondary_vendor_image_version : default_version_vendor`
+primary_wsoc_image_version=`action_req ? action_req.primary_wsoc_image_version : default_version_wsoc`
+secondary_wsoc_image_version=`action_req ? action_req.secondary_wsoc_image_version : default_version_wsoc`
+
+fuse_programming_instruction_update=`action_req.fuse_programming_instruction_update`
+flash_factory_reset=`action_req.flash_factory_reset`
+boot_sector=`action_req.boot_sector`
+primary_tbl=`action_req.primary_tbl`
+secondary_tbl=`action_req.secondary_tbl`
+primary_vendor_image=`action_req.primary_vendor_image`
+primary_vendor_sbl=`action_req.primary_vendor_sbl`
+secondary_vendor_image=`action_req.secondary_vendor_image`
+secondary_vendor_sbl=`action_req.secondary_vendor_sbl`
+primary_ti_wsoc=`action_req.primary_ti_wsoc`
+secondary_ti_wsoc=`action_req.secondary_ti_wsoc`
+primary_ti_wsoc_bl2=`action_req.primary_ti_wsoc_bl2`
+secondary_ti_wsoc_bl2=`action_req.secondary_ti_wsoc_bl2`
+protected_storage=`action_req.protected_storage`

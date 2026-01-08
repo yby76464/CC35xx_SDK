@@ -1,0 +1,259 @@
+%%{
+ /*v.0.2 */
+
+//let rfsettings = system.modules["/ti/rfstacks/rfsettings"] ;
+let rfsettings = false ;
+let ble = system.modules["/ti/rfstacks/ble/ble"] ;
+let wifi = system.modules["/ti/rfstacks/wifi/wifi"] ;
+//let ant = system.modules["/ti/rfstacks/antenna"] ;
+let coex = system.modules["/ti/rfstacks/coex/coex"] ;
+
+//let ant_ini_comp = ant ? ant.$static : false;
+let ble_ini_comp = ble ? ble.$static : false;
+let wifi_ini_comp = wifi ? wifi.$static : false;
+let coex_ini_comp = coex ? coex.$static : false;
+
+let pad_num_u8  = 2
+let pad_num_u16 = 4
+let pad_num_u32 = 8
+function getPaddValue(orig_val, pad_num){
+    return orig_val.toString(16).padStart(pad_num, '0').toUpperCase();
+}
+
+function retPLValue(ini_comp, channel){
+    return getPaddValue(ini_comp[`${channel}_11b0`                     ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11g_n_ac1`                ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB2`                 ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB3`                 ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB4`                 ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB5`                 ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB6`                 ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB7`                 ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB8`                 ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB9`                 ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB10`                ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB_ER_upper11`       ], pad_num_u8 ) + ' ' +
+           getPaddValue(ini_comp[`${channel}_11ax_TB_ER_full_su_ndp12` ], pad_num_u8 )
+}
+
+function retBleChLim1MValue(ini_comp, idx){
+   /*[0] - ch37*/
+   let BleChLim1MValue = getPaddValue(ini_comp[`Channel37Lim${idx}M`], pad_num_u8 ) + ' '
+
+   /*[1-12] ch0-ch11*/
+   for (let i = 0; i < 11; i++) {
+     BleChLim1MValue += getPaddValue(ini_comp[`Channel${i}Lim${idx}M`], pad_num_u8 ) + ' ' 
+   } 
+   /*[13] - ch38*/
+   BleChLim1MValue += getPaddValue(ini_comp[`Channel38Lim${idx}M`], pad_num_u8 ) + ' ' 
+
+   /*13-36 - ch11-*/
+   for (let i = 11; i < 37; i++) {
+     BleChLim1MValue += getPaddValue(ini_comp[`Channel${i}Lim${idx}M`], pad_num_u8 ) + ' ' 
+   } 
+   /*[39]-ch39*/
+   BleChLim1MValue += getPaddValue(ini_comp[`Channel39Lim${idx}M`], pad_num_u8 )
+   return  BleChLim1MValue
+}
+%%}
+##################################################
+##      CC33XX INI Template                     ##
+##  All Param values are in HEX                 ##
+##################################################
+% if (wifi_ini_comp) {
+StaPowerSave                            = `getPaddValue(wifi_ini_comp.StaPowerSave ? 0 : 1, pad_num_u8)` # 00: Enabled (behavior according to PowerSaveScheme), 01: Disable (always active)
+PowerSaveScheme                         = `getPaddValue(wifi_ini_comp.PowerSaveScheme, pad_num_u8)` # Power Save Scheme - 0 (PS_SCHEME_LEGACY), 1 (PS_SCHEME_UPSD_TRIGGER), 5 (PS_SCHEME_NOPSPOLL)
+HE_Enable                               = `getPaddValue(wifi_ini_comp.HE_Enable ? 1 : 0, pad_num_u8)` # Enable HE (11ax)
+ListenInterval                          = `getPaddValue(wifi_ini_comp.ListenInterval, pad_num_u8)` # Listen interval, when waking up for nDTIM (Only activated if WakeUpEvent is set to nDTIM), range 1-10
+WakeUpEvent                             = `getPaddValue(wifi_ini_comp.WakeUpEvent, pad_num_u8)` # Firmware wakeup conditions configuration – 0x0 (beacon) / 0x1 (DTIM) / 0x2 (nDTIM)
+ApMaxNumStations                        = `getPaddValue(wifi_ini_comp.ApMaxNumStations, pad_num_u8)` # (ApMaxNumStations can be either 4 decimal or 16 decimal ) -> 4 or 10 Hex
+MaxRxAmpduLen                           = `getPaddValue(wifi_ini_comp.MaxRxAmpduLen, pad_num_u8)` # Sets the maximum A-MPDU size that the device can receive. 00: 8k bytes, 01: 16k bytes
+%} else {
+StaPowerSave                            = 00 # 00: Enabled (behavior according to PowerSaveScheme), 01: Disable (always active)
+PowerSaveScheme                         = 05 # Power Save Scheme - 0 (PS_SCHEME_LEGACY), 1 (PS_SCHEME_UPSD_TRIGGER), 5 (PS_SCHEME_NOPSPOLL)
+HE_Enable                               = 01 # Enable HE (11ax)
+ListenInterval                          = 01 # Listen interval, when waking up for nDTIM (Only activated if WakeUpEvent is set to nDTIM), range 1-10
+WakeUpEvent                             = 01 # Firmware wakeup conditions configuration – 0x0 (beacon) / 0x1 (DTIM) / 0x2 (nDTIM)
+ApMaxNumStations                        = 04 # (ApMaxNumStations can be either 4 decimal or 16 decimal ) -> 4 or 10 Hex
+MaxRxAmpduLen                           = 00 # Sets the maximum A-MPDU size that the device can receive. 00: 8k bytes, 01: 16k bytes
+%}
+% if (ble_ini_comp) {
+EnableBle                               = `getPaddValue(ble_ini_comp.EnableBle? 1 : 0, pad_num_u8)` # Enable BLE
+%} else {
+EnableBle                               = 01 # Enable BLE
+%}
+% if (wifi_ini_comp) {
+DisableLogger                           = `getPaddValue(wifi_ini_comp.DisableLogger ? 0 : 1, pad_num_u8)` # Disable Logger Prints (Except For FW Init Logs)
+MixedModeSupport                        = `getPaddValue(wifi_ini_comp.MixedModeSupport ? 1 : 0, pad_num_u8)` # Enables connection to AP’s with WPA mixed mode configuration
+%} else {
+DisableLogger                           = 00 # Disable Logger Prints (Except For FW Init Logs)
+MixedModeSupport                        = 01 # Enables connection to AP’s with WPA mixed mode configuration
+%}
+% if (wifi_ini_comp) {
+DefaultAntenna                          = `getPaddValue(wifi_ini_comp.DefaultAntennaWiFi, pad_num_u8)` # Default antenna to use: 0/1
+%} else {
+DefaultAntenna                          = 00 # Default antenna to use: 0/1
+%}
+
+% if (wifi_ini_comp) {
+# XTAL Settling Time
+XTAL_SettlingTime                       = `getPaddValue(wifi_ini_comp.XTAL_SettlingTime, pad_num_u32)` # Units in us
+
+#Slow Clock Params
+SlowClk_SampledCycles                   = `getPaddValue(wifi_ini_comp.SlowClk_SampledCycles, pad_num_u8)` # Number of cycles to sample the slow clock
+SlowClockSource                         = `getPaddValue(wifi_ini_comp.SlowClockSource, pad_num_u8)` # 0 = Internal Slow Clock, 1 = External Slow Clock 
+
+#Slow Clock Drift
+InternalSlowClkDrift_WakeupEarlier      = `getPaddValue(wifi_ini_comp.InternalSlowClkDrift_WakeupEarlier, pad_num_u16)`  # Wakeup Earlier offset In Units of ppm, Default Value For Internal Slow Clock is 6300 (0x189C), External Slow Clock
+InternalSlowClkDrift_OpenWindowLonger   = `getPaddValue(wifi_ini_comp.InternalSlowClkDrift_OpenWindowLonger, pad_num_u16)`  # Beacon Open Window Offset As Result of Slow Clock Drift, For Internal Slow Clock Deafult is 17800ppm (0x4588)
+
+#External Slow Clock Drift
+ExtSlowClkDrift_WakeupEarlier           = `getPaddValue(wifi_ini_comp.ExtSlowClkDrift_WakeupEarlier, pad_num_u16)`  # Wakeup Earlier offset In Units of ppm, Default Value For Internal Slow Clock is 500 (0x1F4), External Slow Clock
+ExtSlowClkDrift_OpenWindowLonger        = `getPaddValue(wifi_ini_comp.ExtSlowClkDrift_OpenWindowLonger, pad_num_u16)`  # Beacon Open Window Offset As Result of Slow Clock Drift, For Internal Slow Clock Deafult is 500ppm (0x1F4)
+%} else {
+# XTAL Settling Time
+XTAL_SettlingTime                       = 000006A5 # Units in us
+
+#Slow Clock Params
+SlowClk_SampledCycles                   = 04 # Number of cycles to sample the slow clock
+SlowClockSource                         = 00 # 0 = Internal Slow Clock, 1 = External Slow Clock 
+
+#Slow Clock Drift
+InternalSlowClkDrift_WakeupEarlier      = 189C  # Wakeup Earlier offset In Units of ppm, Default Value For Internal Slow Clock is 6300 (0x189C), External Slow Clock
+InternalSlowClkDrift_OpenWindowLonger   = 4588  # Beacon Open Window Offset As Result of Slow Clock Drift, For Internal Slow Clock Deafult is 17800ppm (0x4588)
+
+#External Slow Clock Drift
+ExtSlowClkDrift_WakeupEarlier           = 01F4  # Wakeup Earlier offset In Units of ppm, Default Value For Internal Slow Clock is 500 (0x1F4), External Slow Clock
+ExtSlowClkDrift_OpenWindowLonger        = 01F4  # Beacon Open Window Offset As Result of Slow Clock Drift, For Internal Slow Clock Deafult is 500ppm (0x1F4)
+%}
+% if (ble_ini_comp) {
+ % if (ble_ini_comp.BLEUartEnable) {
+BleUartBaudrate                         = `getPaddValue(ble_ini_comp.BleUartBaudrate, pad_num_u32)` # 115200 in decimal, Ble Uart BaudRate
+EnableUartFlowCtrl                      = `getPaddValue(ble_ini_comp.EnableUartFlowCtrl? 1 : 0, pad_num_u8)` # Enable/Disable Uart Flow Control
+ %} else {
+BleUartBaudrate                         = 0001c200 # 115200 in decimal, Ble Uart BaudRate
+EnableUartFlowCtrl                      = 01 # Enable/Disable Uart Flow Control
+%}
+
+BleDefaultTxPower                       = `getPaddValue(ble_ini_comp.Default_Tx_Power,pad_num_u8)` # Default BLE TX Power in dBm: 0/5/10/20
+%} else {
+BleUartBaudrate                         = 0001C200 # 115200 in decimal, Ble Uart BaudRate
+EnableUartFlowCtrl                      = 01 # Enable/Disable Uart Flow Control
+
+BleDefaultTxPower                       = 0A # Default BLE TX Power in dBm: 0/5/10/20 
+%}
+% if (wifi_ini_comp) {
+OneTimeCalibrationOnly                  = `getPaddValue(wifi_ini_comp.PeriodicCalibration ? 0 : 1, pad_num_u8)` # Enable One Time calibration Only (Default is periodic Calibration) 
+
+#                                        |_________________CH 1_________________|_________________CH 2_________________|_________________CH 3_________________|_________________CH 4_________________|_________________CH 5_________________|_________________CH 6_________________|_________________CH 7_________________|_________________CH 8_________________|_________________CH 9_________________|_________________CH 10________________|_________________CH 11________________|_________________CH 12________________|_________________CH 13________________|_________________CH 14________________|_________________CH 36________________|_________________CH 40________________|_________________CH 44________________|_________________CH 48________________|_________________CH 52________________|_________________CH 56________________|_________________CH 60________________|_________________CH 64________________|________________CH 100________________|_________________CH 104_______________|_________________CH 108_______________|_________________CH 112_______________|_________________CH 116_______________|_________________CH 120_______________|_________________CH 124_______________|_________________CH 128_______________|_________________CH 132_______________|_________________CH 136_______________|_________________CH 140_______________|_________________CH 144_______________|_________________CH 149_______________|_________________CH 153_______________|_________________CH 157_______________|_________________CH 161_______________|_________________CH 165_______________|_________________CH 169_______________|
+PowerLimitArray                         = `retPLValue(wifi_ini_comp, 'ch1')` `retPLValue(wifi_ini_comp, 'ch2')` `retPLValue(wifi_ini_comp, 'ch3')` `retPLValue(wifi_ini_comp, 'ch4')` `retPLValue(wifi_ini_comp, 'ch5')` `retPLValue(wifi_ini_comp, 'ch6')` `retPLValue(wifi_ini_comp, 'ch7')` `retPLValue(wifi_ini_comp, 'ch8')` `retPLValue(wifi_ini_comp, 'ch9')` `retPLValue(wifi_ini_comp, 'ch10')` `retPLValue(wifi_ini_comp, 'ch11')` `retPLValue(wifi_ini_comp, 'ch12')` `retPLValue(wifi_ini_comp, 'ch13')` `retPLValue(wifi_ini_comp, 'ch14')` `retPLValue(wifi_ini_comp, 'ch36')` `retPLValue(wifi_ini_comp, 'ch40')` `retPLValue(wifi_ini_comp, 'ch44')` `retPLValue(wifi_ini_comp, 'ch48')` `retPLValue(wifi_ini_comp, 'ch52')` `retPLValue(wifi_ini_comp, 'ch56')` `retPLValue(wifi_ini_comp, 'ch60')` `retPLValue(wifi_ini_comp, 'ch64')` `retPLValue(wifi_ini_comp, 'ch100')` `retPLValue(wifi_ini_comp, 'ch104')` `retPLValue(wifi_ini_comp, 'ch108')` `retPLValue(wifi_ini_comp, 'ch112')` `retPLValue(wifi_ini_comp, 'ch116')` `retPLValue(wifi_ini_comp, 'ch120')` `retPLValue(wifi_ini_comp, 'ch124')` `retPLValue(wifi_ini_comp, 'ch128')` `retPLValue(wifi_ini_comp, 'ch132')` `retPLValue(wifi_ini_comp, 'ch136')` `retPLValue(wifi_ini_comp, 'ch140')` `retPLValue(wifi_ini_comp, 'ch144')` `retPLValue(wifi_ini_comp, 'ch149')` `retPLValue(wifi_ini_comp, 'ch153')` `retPLValue(wifi_ini_comp, 'ch157')` `retPLValue(wifi_ini_comp, 'ch161')` `retPLValue(wifi_ini_comp, 'ch165')` `retPLValue(wifi_ini_comp, 'ch169')`  # Per channel power limit parameters, channel 14 not supported
+
+InsertionLoss_2_4GHz                    = `getPaddValue(wifi_ini_comp.Trace_to_Ant_124, pad_num_u8)` `getPaddValue(wifi_ini_comp.Trace_to_Ant_224, pad_num_u8)` # [Trace to Ant-1, Trace to Ant-2]. Board trace loss for 2.4GHz band
+InsertionLoss_5GHz                      = `getPaddValue(wifi_ini_comp.Trace_to_Ant_15, pad_num_u8)` `getPaddValue(wifi_ini_comp.Trace_to_Ant_25, pad_num_u8)` # [Trace to Ant-1, Trace to Ant-2]. Board trace loss for 5GHz band
+%//InsertionLoss_6GHz                      = `getPaddValue(wifi_ini_comp.Trace_to_Ant_16, pad_num_u8)` `getPaddValue(wifi_ini_comp.Trace_to_Ant_26, pad_num_u8)` # [Trace to Ant-1, Trace to Ant-2]. Board trace loss for 6GHz band
+AntGain_2_4GHz                          = `getPaddValue(wifi_ini_comp.Ant_124, pad_num_u8)` `getPaddValue(wifi_ini_comp.Ant_224, pad_num_u8)` # [Ant-1, Ant-2]. Antenna gain for 2.4GHz band
+AntGain_5GHz                            = `getPaddValue(wifi_ini_comp.Ant_15, pad_num_u8)` `getPaddValue(wifi_ini_comp.Ant_25, pad_num_u8)` # [Ant-1, Ant-2]. Antenna gain for 5GHz band
+%//AntGain_6GHz                            = `getPaddValue(wifi_ini_comp.Ant_16, pad_num_u8)` `getPaddValue(wifi_ini_comp.Ant_26, pad_num_u8)` # [Ant-1, Ant-2]. Antenna gain for 6GHz band
+%} else {
+OneTimeCalibrationOnly                  = 00 # Enable One Time calibration Only (Default is periodic Calibration)
+
+#                                        |_________________CH 1_________________|_________________CH 2_________________|_________________CH 3_________________|_________________CH 4_________________|_________________CH 5_________________|_________________CH 6_________________|_________________CH 7_________________|_________________CH 8_________________|_________________CH 9_________________|_________________CH 10________________|_________________CH 11________________|_________________CH 12________________|_________________CH 13________________|_________________CH 14________________|_________________CH 36________________|_________________CH 40________________|_________________CH 44________________|_________________CH 48________________|_________________CH 52________________|_________________CH 56________________|_________________CH 60________________|_________________CH 64________________|________________CH 100________________|_________________CH 104_______________|_________________CH 108_______________|_________________CH 112_______________|_________________CH 116_______________|_________________CH 120_______________|_________________CH 124_______________|_________________CH 128_______________|_________________CH 132_______________|_________________CH 136_______________|_________________CH 140_______________|_________________CH 144_______________|_________________CH 149_______________|_________________CH 153_______________|_________________CH 157_______________|_________________CH 161_______________|_________________CH 165_______________|_________________CH 169_______________|
+PowerLimitArray                         = 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 3F 
+
+InsertionLoss_2_4GHz                    = 00 00 # [Trace to Ant-1, Trace to Ant-2]. Board trace loss for 2.4GHz band
+InsertionLoss_5GHz                      = 00 00 # [Trace to Ant-1, Trace to Ant-2]. Board trace loss for 5GHz band
+%//InsertionLoss_6GHz                      = 00 00 # [Trace to Ant-1, Trace to Ant-2]. Board trace loss for 6GHz band
+AntGain_2_4GHz                          = 00 00 # [Ant-1, Ant-2]. Antenna gain for 2.4GHz band
+AntGain_5GHz                            = 00 00 # [Ant-1, Ant-2]. Antenna gain for 5GHz band
+%//AntGain_6GHz                            = 00 00 # [Ant-1, Ant-2]. Antenna gain for 6GHz band
+%}
+% if (ble_ini_comp) {
+BleChLim1M                              = `retBleChLim1MValue(ble_ini_comp, 1)` # BLE Reg Domain
+BleChLim2M                              = `retBleChLim1MValue(ble_ini_comp, 2)` # BLE Reg Domain
+%} else {
+BleChLim1M                              = FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF # BLE Reg Domain
+BleChLim2M                              = FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF # BLE Reg Domain
+%}
+% if (wifi_ini_comp) {
+IsDiplexerPresent                       = `getPaddValue(wifi_ini_comp.IsDiplexerPresent ? 1 : 0, pad_num_u8)` # 0: Diplexer doesn’t exist; 1: Diplexer exists. Is diplexer for combining 2.4GHz trace and 5GHz traces, exists on board
+%} else {
+IsDiplexerPresent                       = 01 # 0: Diplexer doesn’t exist; 1: Diplexer exists. Is diplexer for combining 2.4GHz trace and 5GHz traces, exists on board
+%}
+% if (wifi_ini_comp) {
+NumOfAntennas                           = `getPaddValue(wifi_ini_comp.NumOfAntennasWiFi, pad_num_u8)` # 1: Single antenna; 2: Two antennas. Number of antennas on board. Two for diversity.
+%}else {
+NumOfAntennas                           = 01 # 1: Single antenna; 2: Two antennas. Number of antennas on board. Two for diversity.
+%}
+% if (wifi_ini_comp) {
+RegDomain                               = `getPaddValue(wifi_ini_comp.Reg_Domain, pad_num_u8)` # 0: World Wide; 1: FCC; 2: ETSI
+TxPsatCompensation_2_4GHz               = `getPaddValue(wifi_ini_comp.TxPsatCompensation_2_4GHz, pad_num_u8)` # PSAT compensation for 2.4GHz band. Can be used to reduce power by up to 1 dB in designs with excessive power. Possible values: 0 = 0dB, 1 = 0.5dB, 2 = 1dB.
+TxPsatCompensation_5GHz                 = `getPaddValue(wifi_ini_comp.TxPsatCompensation_5GHz, pad_num_u8)` # PSAT compensation for 5GHz band. Can be used to reduce power by up to 1 dB in designs with excessive power. Possible values: 0 = 0dB, 1 = 0.5dB, 2 = 1dB.
+
+# IOMUX pull value: 01-Pull up , 02-Pull down , 03-Pull disable , ff-default 
+# any other pull value isn't allowed
+SLOW_CLOCK_IN_pull_val                  = `getPaddValue(wifi_ini_comp.SLOW_CLOCK_IN_pull_val, pad_num_u8)` 
+SDIO_CLK_pull_val                       = `getPaddValue(wifi_ini_comp.SDIO_CLK_pull_val, pad_num_u8)` 
+SDIO_CMD_pull_val                       = `getPaddValue(wifi_ini_comp.SDIO_CMD_pull_val, pad_num_u8)` 
+SDIO_D0_pull_val                        = `getPaddValue(wifi_ini_comp.SDIO_D0_pull_val, pad_num_u8)` 
+SDIO_D1_pull_val                        = `getPaddValue(wifi_ini_comp.SDIO_D1_pull_val, pad_num_u8)` 
+SDIO_D2_pull_val                        = `getPaddValue(wifi_ini_comp.SDIO_D2_pull_val, pad_num_u8)` 
+SDIO_D3_pull_val                        = `getPaddValue(wifi_ini_comp.SDIO_D3_pull_val, pad_num_u8)` 
+HOST_IRQ_WL_pull_val                    = `getPaddValue(wifi_ini_comp.HOST_IRQ_WL_pull_val, pad_num_u8)` 
+UART1_TX_pull_val                       = `getPaddValue(wifi_ini_comp.UART1_TX_pull_val, pad_num_u8)` 
+UART1_RX_pull_val                       = `getPaddValue(wifi_ini_comp.UART1_RX_pull_val, pad_num_u8)` 
+UART1_CTS_pull_val                      = `getPaddValue(wifi_ini_comp.UART1_CTS_pull_val, pad_num_u8)` 
+UART1_RTS_pull_val                      = `getPaddValue(wifi_ini_comp.UART1_RTS_pull_val, pad_num_u8)` 
+COEX_PRIORITY_pull_val                  = `getPaddValue(wifi_ini_comp.COEX_PRIORITY_pull_val, pad_num_u8)` 
+COEX_REQ_pull_val                       = `getPaddValue(wifi_ini_comp.COEX_REQ_pull_val, pad_num_u8)` 
+COEX_GRANT_pull_val                     = `getPaddValue(wifi_ini_comp.COEX_GRANT_pull_val, pad_num_u8)` 
+HOST_IRQ_BLE_pull_val                   = `getPaddValue(wifi_ini_comp.HOST_IRQ_BLE_pull_val, pad_num_u8)` 
+FAST_CLK_REQ_pull_val                   = `getPaddValue(wifi_ini_comp.FAST_CLK_REQ_pull_val, pad_num_u8)` 
+ANT_SEL_pull_val                        = `getPaddValue(wifi_ini_comp.ANT_SEL_pull_val, pad_num_u8)` 
+%}else {
+RegDomain                               = 00 # 0: World Wide; 1: FCC; 2: ETSI
+TxPsatCompensation_2_4GHz               = 00 # PSAT compensation for 2.4GHz band. Can be used to reduce power by up to 1 dB in designs with excessive power. Possible values: 0 = 0dB, 1 = 0.5dB, 2 = 1dB.
+TxPsatCompensation_5GHz                 = 00 # PSAT compensation for 5GHz band. Can be used to reduce power by up to 1 dB in designs with excessive power. Possible values: 0 = 0dB, 1 = 0.5dB, 2 = 1dB.
+
+# IOMUX pull value: 01-Pull up , 02-Pull down , 03-Pull disable , ff-default 
+# any other pull value isn't allowed
+SLOW_CLOCK_IN_pull_val                  = FF 
+SDIO_CLK_pull_val                       = FF 
+SDIO_CMD_pull_val                       = FF 
+SDIO_D0_pull_val                        = FF 
+SDIO_D1_pull_val                        = FF 
+SDIO_D2_pull_val                        = FF 
+SDIO_D3_pull_val                        = FF 
+HOST_IRQ_WL_pull_val                    = FF 
+UART1_TX_pull_val                       = FF 
+UART1_RX_pull_val                       = FF 
+UART1_CTS_pull_val                      = FF 
+UART1_RTS_pull_val                      = FF 
+COEX_PRIORITY_pull_val                  = FF 
+COEX_REQ_pull_val                       = FF 
+COEX_GRANT_pull_val                     = FF 
+HOST_IRQ_BLE_pull_val                   = FF 
+FAST_CLK_REQ_pull_val                   = FF 
+ANT_SEL_pull_val                        = FF 
+%} 
+
+% if (coex_ini_comp) {
+Is_ExtSoC_Connected                     = `getPaddValue(coex_ini_comp.Is_ExtSoC_Connected, pad_num_u8)`   # Yes/No Choose if External SoC entity is connected - 1 - YES, 0 - NO
+ExtSoC_grant_polarity                   = `getPaddValue(coex_ini_comp.ExtSoC_grant_polarity, pad_num_u8)`   # External SoC grant polarity - 0 - Active High, 1 - Active Low (Default)
+ExtSoC_priority_polarity                = `getPaddValue(coex_ini_comp.ExtSoC_priority_polarity, pad_num_u8)`   # External SoC priority polarity - 0 - Active Low, 1 - Active High (Default)
+ExtSoC_request_polarity                 = `getPaddValue(coex_ini_comp.ExtSoC_request_polarity, pad_num_u8)`   # External SoC request polarity - 0 - Active Low, 1 - Active High (Default)
+ExtSoC_min_grant_time                   = `getPaddValue(coex_ini_comp.ExtSoC_min_grant_time, pad_num_u8)`   # 150 in decimal, Minimum grant time for External SoC
+ExtSoC_max_grant_time                   = `getPaddValue(coex_ini_comp.ExtSoC_max_grant_time, pad_num_u16)` # 16383 in decimal, Maximum available grant time for External SoC 
+ExtSoC_t2_time                          = `getPaddValue(coex_ini_comp.ExtSoC_t2_time, pad_num_u8)`   # T2 time for External SoC
+ExtSoC_to_wifi_grant_delay              = `getPaddValue(coex_ini_comp.ExtSoC_to_wifi_grant_delay, pad_num_u8)`   # 30 in decimal, Maximum time for changing the grant from External SoC to WiFi
+ExtSoC_to_ble_grant_delay               = `getPaddValue(coex_ini_comp.ExtSoC_to_ble_grant_delay, pad_num_u8)`   # 35 in decimal, Maximum time for changing the grant from External SoC to BLE
+%}else {
+Is_ExtSoC_Connected                     = 00   # Yes/No Choose if External SoC entity is connected - 1 - YES, 0 - NO
+ExtSoC_grant_polarity                   = 01   # External SoC grant polarity - 0 - Active High, 1 - Active Low (Default)
+ExtSoC_priority_polarity                = 01   # External SoC priority polarity - 0 - Active Low, 1 - Active High (Default)
+ExtSoC_request_polarity                 = 01   # External SoC request polarity - 0 - Active Low, 1 - Active High (Default)
+ExtSoC_min_grant_time                   = 96   # 150 in decimal, Minimum grant time for External SoC
+ExtSoC_max_grant_time                   = 3FFF # 16383 in decimal, Maximum available grant time for External SoC 
+ExtSoC_t2_time                          = 05   # T2 time for External SoC
+ExtSoC_to_wifi_grant_delay              = 1E   # 30 in decimal, Maximum time for changing the grant from External SoC to WiFi
+ExtSoC_to_ble_grant_delay               = 23   # 35 in decimal, Maximum time for changing the grant from External SoC to BLE
+%}
